@@ -1,0 +1,502 @@
+<!doctype html>
+<html lang="hy">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#f3efe4">
+<title>Անվտանգ արձագանքի վիկտորինա</title>
+<style>
+  :root {
+    --paper: #f3efe4;
+    --paper-2: #fffdf7;
+    --ink: #1b2430;
+    --ink-soft: #4d5661;
+    --muted: #6d6a60;
+    --red: #d21f2b;
+    --red-dark: #b31520;
+    --blue: #0d4c9a;
+    --orange: #f29418;
+    --green: #177a4b;
+    --line: rgba(27, 36, 48, 0.18);
+    --shadow: 8px 8px 0 var(--ink);
+    --shadow-soft: 4px 4px 0 var(--ink);
+    --font-display: "Arial Black", "Noto Sans Armenian", "Arial Bold", "Helvetica Neue", Arial, sans-serif;
+    --font-body: "Noto Sans Armenian", "Avenir Next", "Segoe UI", "Helvetica Neue", Arial, sans-serif;
+    --font-mono: "SFMono-Regular", ui-monospace, "Cascadia Mono", Consolas, monospace;
+  }
+
+  * { box-sizing: border-box; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    min-height: 100vh;
+    margin: 0;
+    overflow-x: hidden;
+    background-color: var(--paper);
+    background-image:
+      linear-gradient(rgba(27, 36, 48, 0.045) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(27, 36, 48, 0.045) 1px, transparent 1px);
+    background-size: 32px 32px;
+    color: var(--ink);
+    font-family: var(--font-body);
+    font-size: 18px;
+    line-height: 1.65;
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+  }
+
+  ::selection { background: var(--orange); color: var(--ink); }
+
+  a { color: var(--blue); }
+
+  button { font: inherit; cursor: pointer; }
+
+  .backdrop {
+    position: fixed;
+    inset: 0;
+    z-index: -1;
+    overflow: hidden;
+    pointer-events: none;
+  }
+
+  .orb { position: absolute; display: block; border-radius: 50%; }
+  .orb-a {
+    top: -210px; right: -110px; width: 460px; height: 460px;
+    border: 2px solid rgba(27, 36, 48, 0.08);
+    background: rgba(210, 31, 43, 0.08);
+  }
+  .orb-b {
+    bottom: -180px; left: -150px; width: 420px; height: 420px;
+    border: 2px solid rgba(27, 36, 48, 0.07);
+    background: rgba(13, 76, 154, 0.08);
+  }
+  .orb-c {
+    top: 42%; right: -180px; width: 330px; height: 330px;
+    border: 2px solid rgba(27, 36, 48, 0.06);
+    background: rgba(242, 148, 24, 0.09);
+  }
+
+  main {
+    width: min(1120px, 100%);
+    margin: 0 auto;
+    padding: clamp(42px, 6vw, 74px) clamp(20px, 4vw, 44px) 64px;
+  }
+
+  h1, h2, h3, p { margin-top: 0; }
+  p { margin: 8px 0 14px; color: var(--ink-soft); }
+
+  h1 {
+    max-width: 100%;
+    margin-bottom: 20px;
+    font-family: var(--font-display);
+    font-size: clamp(2.4rem, 5.2vw, 4.2rem);
+    font-weight: 900;
+    letter-spacing: -0.05em;
+    line-height: 1;
+    text-wrap: balance;
+  }
+
+  h1 em {
+    display: inline-block;
+    padding: 0 0.08em 0.06em;
+    background: var(--orange);
+    box-shadow: 5px 5px 0 var(--ink);
+    font-style: normal;
+    transform: rotate(-1.5deg);
+  }
+
+  .lead {
+    max-width: 42rem;
+    margin-bottom: 8px;
+    color: var(--ink-soft);
+    font-size: clamp(1rem, 1.2vw, 1.1rem);
+    line-height: 1.7;
+  }
+
+  h2 {
+    margin: 44px 0 16px;
+    font-family: var(--font-display);
+    font-size: clamp(1.65rem, 3vw, 2.2rem);
+    font-weight: 900;
+    letter-spacing: -0.04em;
+    line-height: 1.05;
+  }
+
+  .intro {
+    position: relative;
+    margin: 26px 0 0;
+    padding: 30px 24px 22px;
+    border: 2px solid var(--ink);
+    background: var(--paper-2);
+    box-shadow: 10px 10px 0 var(--ink);
+    transform: rotate(0.4deg);
+  }
+
+  .intro::before {
+    content: "";
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 10px;
+    border-bottom: 2px solid var(--ink);
+    background: linear-gradient(
+      90deg,
+      var(--red) 0 33.33%,
+      var(--blue) 33.33% 66.66%,
+      var(--orange) 66.66%
+    );
+  }
+
+  .intro > strong {
+    display: inline-block;
+    margin-bottom: 12px;
+    padding: 4px 8px;
+    background: var(--ink);
+    color: var(--paper-2);
+    font-family: var(--font-mono);
+    font-size: 0.66rem;
+    font-weight: 800;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+  }
+
+  .note {
+    color: var(--muted);
+    font-family: var(--font-mono);
+    font-size: 0.78rem;
+    line-height: 1.55;
+  }
+
+  .scenario, .question {
+    margin: 18px 0;
+    padding: clamp(20px, 3vw, 28px);
+    border: 2px solid var(--ink);
+    border-top: 8px solid var(--orange);
+    background: var(--paper-2);
+    box-shadow: 8px 8px 0 var(--ink);
+  }
+
+  .question { border-top-color: var(--blue); }
+
+  .scenario h3, .question h3 {
+    margin: 0 0 12px;
+    font-family: var(--font-display);
+    font-size: clamp(1.15rem, 2.2vw, 1.4rem);
+    font-weight: 900;
+    letter-spacing: -0.02em;
+    line-height: 1.3;
+  }
+
+  .scenario button[data-correct],
+  .question button[data-correct] {
+    display: flex;
+    align-items: center;
+    width: 100%;
+    margin: 10px 0 0;
+    padding: 13px 15px;
+    border: 2px solid var(--ink);
+    border-radius: 3px;
+    background: #fbf7ec;
+    box-shadow: 3px 3px 0 rgba(27, 36, 48, 0.18);
+    color: var(--ink);
+    font-size: 0.94rem;
+    line-height: 1.45;
+    text-align: left;
+    touch-action: manipulation;
+    -webkit-tap-highlight-color: rgba(13, 76, 154, 0.18);
+    transition: transform 0.14s ease, box-shadow 0.14s ease, background 0.14s ease;
+  }
+
+  .scenario button[data-correct]:hover:not(:disabled),
+  .question button[data-correct]:hover:not(:disabled),
+  .scenario button[data-correct]:focus-visible:not(:disabled),
+  .question button[data-correct]:focus-visible:not(:disabled) {
+    background: #fff;
+    box-shadow: 5px 5px 0 var(--ink);
+    transform: translate(-2px, -2px);
+    outline: 3px solid var(--blue);
+    outline-offset: 2px;
+  }
+
+  .scenario button[data-correct]:active:not(:disabled),
+  .question button[data-correct]:active:not(:disabled) {
+    box-shadow: 2px 2px 0 var(--ink);
+    transform: translate(1px, 1px);
+  }
+
+  .scenario button[data-correct]:disabled,
+  .question button[data-correct]:disabled { cursor: default; }
+
+  .scenario button[data-correct]:disabled:not(.is-correct):not(.is-wrong),
+  .question button[data-correct]:disabled:not(.is-correct):not(.is-wrong) { opacity: 0.5; }
+
+  .scenario button[data-correct].is-correct,
+  .question button[data-correct].is-correct {
+    background: var(--green);
+    border-color: var(--ink);
+    color: #fff;
+    box-shadow: 5px 5px 0 var(--ink);
+    transform: translate(-2px, -2px);
+  }
+
+  .scenario button[data-correct].is-wrong,
+  .question button[data-correct].is-wrong {
+    background: var(--red);
+    border-color: var(--ink);
+    color: #fff;
+    box-shadow: 5px 5px 0 var(--ink);
+    transform: translate(-2px, -2px);
+  }
+
+  .reveal {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: auto;
+    min-height: 48px;
+    margin-top: 16px;
+    padding: 11px 18px;
+    border: 2px solid var(--ink);
+    border-radius: 3px;
+    background: var(--red);
+    box-shadow: 4px 4px 0 var(--ink);
+    color: #fff;
+    font-size: 0.88rem;
+    font-weight: 800;
+    letter-spacing: 0.01em;
+    transition: transform 0.14s ease, box-shadow 0.14s ease, background 0.14s ease;
+  }
+
+  .reveal:hover:not(:disabled) {
+    background: var(--red-dark);
+    box-shadow: 6px 6px 0 var(--ink);
+    transform: translate(-2px, -2px);
+  }
+
+  .reveal:active:not(:disabled) {
+    box-shadow: 2px 2px 0 var(--ink);
+    transform: translate(2px, 2px);
+  }
+
+  .reveal:disabled {
+    opacity: 0.45;
+    cursor: not-allowed;
+    box-shadow: 2px 2px 0 var(--ink);
+    transform: none;
+  }
+
+  .reveal:focus-visible { outline: 3px solid var(--blue); outline-offset: 3px; }
+
+  .answer {
+    display: none;
+    margin-top: 16px;
+    padding: 16px 18px;
+    border: 2px solid var(--ink);
+    border-left: 8px solid var(--green);
+    background: #eef7f0;
+    box-shadow: 4px 4px 0 var(--ink);
+    color: var(--ink-soft);
+    line-height: 1.6;
+  }
+
+  .answer.show { display: block; }
+  .answer strong { color: var(--ink); }
+
+  .selection-feedback {
+    min-height: 1.5em;
+    margin: 12px 0 0;
+  }
+
+  .footer {
+    margin-top: 44px;
+    padding-top: 20px;
+    border-top: 2px solid var(--ink);
+    color: var(--muted);
+    font-size: 0.8rem;
+    line-height: 1.6;
+  }
+
+  .footer p { color: var(--muted); }
+  .footer a { color: var(--blue); font-weight: 700; }
+
+  @media (max-width: 720px) {
+    body { font-size: 17px; }
+    .intro { transform: none; box-shadow: 7px 7px 0 var(--ink); }
+    main { padding-top: 34px; padding-bottom: 48px; }
+  }
+
+  @media (max-width: 440px) {
+    .reveal { width: 100%; }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    *, *::before, *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+    }
+  }
+
+  @media print {
+    body { background: #fff; }
+    .backdrop, .reveal { display: none; }
+    .answer { display: block; }
+    main { max-width: none; }
+    .scenario, .question, .intro { box-shadow: none; }
+  }
+</style>
+</head>
+<body>
+<div class="backdrop" aria-hidden="true">
+  <span class="orb orb-a"></span>
+  <span class="orb orb-b"></span>
+  <span class="orb orb-c"></span>
+</div>
+
+<main>
+  <h1>Անվտանգ արձագանքի <em>վիկտորինա</em></h1>
+  <p class="lead">Բռնության կանխարգելում կանանց նկատմամբ և զինվորական ծառայության ընթացքում</p>
+
+  <section class="intro" aria-label="Քննարկման կանոններ">
+    <strong>Քննարկման կանոններ</strong>
+    <p>Օրինակները հորինված են։ Անձնական պատմություններ պատմելու կարիք չկա։ Կարող եք չպատասխանել։ Մենք լսում ենք առանց մեղադրելու և չենք տարածում անձնական տվյալներ։</p>
+    <p class="note">Ընտրեք A, B կամ C։ Ընտրությունից հետո պատասխանն այլևս փոխել հնարավոր չէ, և բացատրությունը կբացվի ավտոմատ։</p>
+  </section>
+
+  <h2>Իրավիճակներ</h2>
+  <section class="scenario">
+    <h3>1. Ընկերուհին պատմում է վերահսկողության մասին</h3>
+    <p>Անին ասում է, որ զուգընկերը ստուգում է իր հեռախոսը, վերահսկում գումարը և սպառնում, երբ նա հանդիպում է ընկերներին։ Ո՞րն է ամենաանվտանգ առաջին արձագանքը։</p>
+    <button type="button" data-correct="false" aria-pressed="false">A. Բոլորի ներկայությամբ առերեսվել զուգընկերոջ հետ</button>
+    <button type="button" data-correct="true" aria-pressed="false">B. Առանձին լսել, հարցնել՝ հիմա ապահով է արդյոք, և առաջարկել օգնության ուղիներ</button>
+    <button type="button" data-correct="false" aria-pressed="false">C. Ասել, որ ինքը պետք է անմիջապես հեռանա՝ առանց մասնագետի հետ խոսելու</button>
+    <button class="reveal" type="button" aria-expanded="false">Բացել բացատրությունը</button>
+    <div class="answer" role="status"><strong>Ավելի անվտանգ քայլը B-ն է։</strong> Լսեք առանց մեղադրելու և թողեք, որ մարդն ինքը մասնակցի հաջորդ քայլի ընտրությանը։ Մի առերեսվեք ենթադրյալ բռնություն գործադրողի հետ։ Անմիջական վտանգի դեպքում զանգահարեք 112։</div>
+  </section>
+
+  <section class="scenario">
+    <h3>2. Ահաբեկում ծառայության ընթացքում</h3>
+    <p>Նորակոչիկին պարբերաբար նվաստացնում ու սպառնում են, իսկ մյուսներին ասում են՝ «բոլորը սրա միջով են անցել»։ Ո՞ր մոտեցումն է ճիշտ։</p>
+    <button type="button" data-correct="false" aria-pressed="false">A. Ընդունել դա որպես ավանդույթ և ոչինչ չանել</button>
+    <button type="button" data-correct="true" aria-pressed="false">B. Չնորմալացնել, անվտանգ ձևով օգնություն փնտրել և անհրաժեշտության դեպքում դիմել անկախ մարմնի</button>
+    <button type="button" data-correct="false" aria-pressed="false">C. Պարտադրել, որ նորակոչիկն ինքնուրույն ապացույցներ հավաքի՝ անկախ վտանգից</button>
+    <button class="reveal" type="button" aria-expanded="false">Բացել բացատրությունը</button>
+    <div class="answer" role="status"><strong>Ավելի անվտանգ քայլը B-ն է։</strong> Բողոք ներկայացնելուց առաջ պետք չէ վտանգի ենթարկվել կամ ինքնուրույն հետաքննություն վարել։ Զինծառայողներն ու ընտանիքները կարող են ՄԻՊ-ին դիմել 116 համարով, ոչ աշխատանքային ժամերին՝ 096 116 100։ Անմիջական վտանգի դեպքում՝ 112։</div>
+  </section>
+
+  <h2>Արագ վիկտորինա</h2>
+  <section class="question">
+    <h3>3. Ո՞ր վարքն է տնտեսական բռնության հնարավոր օրինակ։</h3>
+    <button type="button" data-correct="false" aria-pressed="false">A. Ընտանեկան ծախսերի մասին փոխադարձ համաձայնությամբ քննարկելը</button>
+    <button type="button" data-correct="true" aria-pressed="false">B. Մարդուց վերցնել աշխատավարձը կամ արգելել աշխատել</button>
+    <button type="button" data-correct="false" aria-pressed="false">C. Ընկերոջ հետ այլ կարծիք ունենալը</button>
+    <button class="reveal" type="button" aria-expanded="false">Ստուգել պատասխանը</button>
+    <div class="answer" role="status"><strong>Ճիշտ պատասխանը B-ն է։</strong> Տնտեսական բռնության օրինակ կարող է լինել գումարի կամ աշխատանքի նկատմամբ հարկադրական վերահսկողությունը։</div>
+  </section>
+  <section class="question">
+    <h3>4. Ո՞վ է պատասխանատու բռնություն գործադրելու համար։</h3>
+    <button type="button" data-correct="false" aria-pressed="false">A. Բռնության ենթարկված մարդը</button>
+    <button type="button" data-correct="true" aria-pressed="false">B. Բռնություն գործադրողը</button>
+    <button type="button" data-correct="false" aria-pressed="false">C. Օգնություն առաջարկող ընկերը</button>
+    <button class="reveal" type="button" aria-expanded="false">Ստուգել պատասխանը</button>
+    <div class="answer" role="status"><strong>Ճիշտ պատասխանը B-ն է։</strong> Տուժածին մեղադրելը խանգարում է օգնություն խնդրելուն։</div>
+  </section>
+  <section class="question">
+    <h3>5. Ո՞ր համարին զանգահարել անմիջական վտանգի դեպքում։</h3>
+    <button type="button" data-correct="true" aria-pressed="false">A. 112</button>
+    <button type="button" data-correct="false" aria-pressed="false">B. 116</button>
+    <button type="button" data-correct="false" aria-pressed="false">C. 096 116 100</button>
+    <button class="reveal" type="button" aria-expanded="false">Ստուգել պատասխանը</button>
+    <div class="answer" role="status"><strong>Ճիշտ պատասխանը A-ն է։</strong> 112-ը ՆԳՆ արտակարգ ահազանգերի համարն է։ 116-ը զինծառայողների և նրանց ընտանիքների իրավունքների հարցերով ՄԻՊ-ի թեժ գիծն է։</div>
+  </section>
+
+  <section class="footer" aria-label="Աղբյուրներ և օգնության կապեր">
+    <p>Թեժ գծերի տվյալները ստուգեք ներկայացման օրը։ ՀՀ ՄԻՊ-ը՝ 116 և ոչ աշխատանքային ժամերին 096 116 100։ ՀՀ ՆԳՆ արտակարգ ահազանգեր՝ 112։ Կանանց աջակցման կենտրոն՝ 099 88 78 08։</p>
+    <p>Պաշտոնական աղբյուրներ՝ <a href="https://www.arlis.am/hy/acts/221080">ՀՀ օրենք</a>, <a href="https://welfare.gov.am/support-center-services-for-survivors-of-domestic-and-family-violence">աջակցության կենտրոնների ցանկ</a>, <a href="https://ombuds.am/news/3908">ՄԻՊ 116 թեժ գիծ</a>, <a href="https://mia.gov.am/en/emergency-call-management">ՆԳՆ 112 կենտրոն</a>, <a href="https://www.who.int/news-room/fact-sheets/detail/violence-against-women">ԱՀԿ համաշխարհային գնահատականներ</a>.</p>
+    <p class="note">Ֆայլը չի հավաքում պատասխաններ կամ անձնական տվյալներ։ Քվեարկությունն անում է լսարանը բարձրաձայն կամ ձեռքով։</p>
+  </section>
+</main>
+<script>
+  (function () {
+    var cards = document.querySelectorAll('.scenario, .question');
+
+    function setupCard(card) {
+      var answers = card.querySelector('.answer');
+      var reveal = card.querySelector('.reveal');
+      var revealDefaultText = reveal.textContent;
+      var locked = false;
+
+      var feedback = document.createElement('p');
+      feedback.className = 'selection-feedback note';
+      feedback.setAttribute('aria-live', 'polite');
+      reveal.parentNode.insertBefore(feedback, reveal);
+
+      reveal.disabled = true;
+
+      function setAnswerVisible(visible) {
+        if (visible) {
+          answers.className = 'answer show';
+        } else {
+          answers.className = 'answer';
+        }
+        reveal.setAttribute('aria-expanded', visible ? 'true' : 'false');
+        reveal.textContent = visible ? 'Փակել բացատրությունը' : revealDefaultText;
+      }
+
+      function choose(button) {
+        if (locked) return;
+        locked = true;
+
+        var options = card.querySelectorAll('button[data-correct]');
+        var i;
+
+        for (i = 0; i < options.length; i++) {
+          options[i].setAttribute('aria-pressed', 'false');
+          options[i].className = '';
+        }
+
+        var isCorrect = button.getAttribute('data-correct') === 'true';
+        button.setAttribute('aria-pressed', 'true');
+        button.className = isCorrect ? 'is-correct' : 'is-wrong';
+        feedback.textContent = isCorrect
+          ? 'Ճիշտ է։ Կարդացեք բացատրությունը ստորև։'
+          : 'Սխալ է։ Կարդացեք բացատրությունը ստորև։';
+
+        reveal.disabled = false;
+        setAnswerVisible(true);
+
+        setTimeout(function () {
+          for (var j = 0; j < options.length; j++) {
+            options[j].disabled = true;
+          }
+        }, 0);
+      }
+
+      var buttons = card.querySelectorAll('button[data-correct]');
+      for (var b = 0; b < buttons.length; b++) {
+        (function (button) {
+          var handler = function (event) {
+            if (event && event.preventDefault) event.preventDefault();
+            choose(button);
+          };
+          if (button.addEventListener) {
+            button.addEventListener('click', handler, false);
+          } else if (button.attachEvent) {
+            button.attachEvent('onclick', handler);
+          }
+        })(buttons[b]);
+      }
+
+      reveal.addEventListener('click', function () {
+        setAnswerVisible(answers.className.indexOf('show') === -1);
+      }, false);
+    }
+
+    for (var c = 0; c < cards.length; c++) {
+      setupCard(cards[c]);
+    }
+  })();
+</script>
+</body>
+</html>
